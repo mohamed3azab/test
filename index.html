@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>HeartPulse — لوحة مراقبة نبض القلب & SpO₂</title>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- MQTT.js -->
+  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">HP</div>
+      <div>
+        <h1>HeartPulse Dashboard</h1>
+        <div class="subtitle">مراقبة نبض القلب وSpO₂ — IoT + AI</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="chip">Broker: HiveMQ Cloud</div>
+      <div id="connStatus" class="chip">Status: <span id="statusText">Connecting...</span>
+        <span id="statusDot" class="status-dot" style="background:orange"></span>
+      </div>
+      <div class="chip">Device:
+        <select id="deviceSelect" style="margin-left:6px; background:transparent; color:inherit; border:none; outline:none">
+          <option value="auto">كل الأجهزة</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel big">
+      <div class="left">
+        <div class="card heart-card">
+          <div class="heart-visual">
+            <svg id="heartSVG" class="heart-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="g1" x1="0" x2="1">
+                  <stop offset="0" stop-color="#ff7b88"/>
+                  <stop offset="1" stop-color="#ff4b5c"/>
+                </linearGradient>
+                <filter id="glow">
+                  <feGaussianBlur stdDeviation="3.5" result="blur"/>
+                  <feMerge>
+                    <feMergeNode in="blur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                  </feMerge>
+                </feMerge>
+              </defs>
+              <g transform="translate(50,50)">
+                <path id="heartPath" d="M0 -12 C -18 -32, -42 -8, -6 18 C -2 22, 0 26, 0 30 C 0 26, 2 22, 6 18 C 42 -8, 18 -32, 0 -12 Z"
+                      fill="url(#g1)" style="filter:url(#glow)"></path>
+              </g>
+            </svg>
+          </div>
+
+          <div class="labels">
+            <div class="big-number" id="hrValue">--</div>
+            <div class="small" id="hrDetail">نبض القلب (BPM)</div>
+            <div class="controls-inline">
+              <button id="pauseBtn" class="btn">إيقاف / استئناف</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card chart-card">
+          <h2>سجل النبض وSpO₂ (لحظي)</h2>
+          <canvas id="mainChart"></canvas>
+        </div>
+      </div>
+
+      <aside class="right">
+        <div class="card stats-card">
+          <h3>ملخص</h3>
+          <div class="stat-grid">
+            <div class="stat">آخر نبض<br><strong id="statLast">-- BPM</strong></div>
+            <div class="stat">متوسط<br><strong id="statAvg">--</strong></div>
+            <div class="stat">أعلى<br><strong id="statMax">--</strong></div>
+            <div class="stat">أدنى<br><strong id="statMin">--</strong></div>
+          </div>
+        </div>
+
+        <div class="card spo2-card">
+          <h3>نسبة تشبّع الأكسجين SpO₂</h3>
+          <div class="donut"><canvas id="spo2Canvas" width="140" height="140"></canvas></div>
+          <div class="small">آخر SpO₂: <strong id="spo2Value">--%</strong></div>
+        </div>
+
+        <div class="card alerts-card">
+          <h3>تنبيهات</h3>
+          <div id="alertsList"><div class="small">لا توجد تنبيهات</div></div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="panel">
+      <div class="card">
+        <h3>سجل الخام</h3>
+        <div id="rawLog" class="rawlog"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2025 — HeartPulse</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+
+

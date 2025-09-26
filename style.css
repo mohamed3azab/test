@@ -1,0 +1,35 @@
+```css
+:root{--bg1:#071126;--bg2:#082b3f;--card:rgba(255,255,255,0.06);--accent:#ff4b5c;--muted:rgba(255,255,255,0.75)}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',sans-serif;background:linear-gradient(135deg,var(--bg1),var(--bg2));color:#eaf6ff;min-height:100vh;display:flex;flex-direction:column;padding:18px}
+header{display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:54px;height:54px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#ff8a6b);display:flex;align-items:center;justify-content:center;font-weight:700}
+.subtitle{color:var(--muted);font-size:0.9rem}
+.controls{display:flex;gap:10px;align-items:center}
+.chip{background:var(--card);padding:8px 12px;border-radius:999px}
+.status-dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-left:8px}
+main{display:grid;grid-template-columns:1fr 380px;gap:16px;margin-top:12px}
+.panel{display:flex;gap:16px}
+.big{grid-column:1/-1}
+.left{flex:1;display:grid;grid-template-rows:320px 260px;gap:16px}
+.right{display:flex;flex-direction:column;gap:16px;width:360px}
+.card{background:var(--card);border-radius:12px;padding:16px;box-shadow:0 10px 30px rgba(2,8,23,0.45);backdrop-filter:blur(6px)}
+.heart-card{display:flex;gap:12px;align-items:center}
+.heart-svg{width:180px;height:180px;filter:drop-shadow(0 12px 30px rgba(255,75,92,0.18))}
+.labels{display:flex;flex-direction:column;gap:8px}
+.big-number{font-size:2.4rem;font-weight:700}
+.small{color:var(--muted)}
+.btn{background:#072b3f;border:none;padding:8px 12px;border-radius:8px;color:#fff;cursor:pointer}
+.chart-card{height:260px}
+.chart-card canvas{width:100%;height:100%}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:linear-gradient(145deg,rgba(255,255,255,0.02),rgba(255,255,255,0.03));padding:12px;border-radius:10px;text-align:center}
+.donut{display:flex;align-items:center;justify-content:center}
+.alerts-card .small{padding:8px;background:rgba(255,60,70,0.06);border-radius:8px;margin-bottom:8px}
+.rawlog{max-height:140px;overflow:auto;font-family:monospace;color:var(--muted)}
+footer{text-align:center;color:var(--muted);margin-top:12px}
+@media(max-width:980px){main{grid-template-columns:1fr} .right{width:auto}}
+```
+
+---
